@@ -2,7 +2,7 @@
 
 本 mod 全程使用 [OpenCode](https://opencode.ai/) + [DeepSeek V4 Flash](https://deepseek.com/) 进行开发。
 
-让游戏《Tavern Master》中**所有生成的员工（含招聘列表）自动变为精英员工**：9 级、全属性满点、金色精英标记，并附带一个额外实用特质。
+让游戏《Tavern Master》中**所有生成的员工（含招聘列表）自动变为精英员工**：金色精英标记、全属性满点，并附带一个额外实用特质。员工**等级保持当前阶段不变**，可正常完成"升级员工"任务。
 
 ## 功能
 
@@ -16,11 +16,11 @@
 | 科学家 | DoubleExperience（双倍经验） |
 | 酿酒工 | NoSpeedLossWhenCarry（负重不掉速） |
 
-精英化效果与游戏内任务奖励的精英员工（约 100+ 任务分领取的精英服务员）完全一致：
-- 等级直接拉满至 **9 级**（满级）
+精英化效果：
+- 金色精英标记（`IsGold = true`），与游戏内任务奖励的精英员工一致
 - 所有属性点 `Points = MaxPoints`（全满）
-- 金色精英标记（`IsGold = true`）
-- 薪资同步为 9 级标准薪资
+- 附带一个额外实用特质
+- **等级与薪资保持不变**（跟随当前游戏阶段），因此升级员工任务可正常完成
 
 > 说明：任务奖励的精英员工、老存档迁移时重新生成的员工也会一并被精英化（无副作用）。
 
@@ -33,7 +33,7 @@
 2. 将 `TavernMasterEliteEmployee.dll` 放入游戏目录下的 `BepInEx\plugins\`
 3. 启动游戏，确认 `BepInEx\LogOutput.log` 中出现：
    ```
-   Loading [Elite Employee 1.0.0]
+   Loading [Elite Employee 1.1.0]
    ```
 
 ## 卸载
@@ -66,7 +66,7 @@ GenerateNewWaitress / GenerateNewBartender / GenerateNewChef
 GenerateNewScientist / GenerateNewBreweryWorker
 ```
 
-Postfix 将生成结果（`StaffInfo`）强制设为：`IsGold = true`、`Level = 9`、全属性 `Points = MaxPoints`，并按类型附加一个额外特质（去重）。
+Postfix 将生成结果（`StaffInfo`）强制设为：`IsGold = true`、全属性 `Points = MaxPoints`，并按类型附加一个额外特质（去重）。等级与薪资保持生成时的值不变，确保"升级员工"任务可正常完成。
 
 > 兼容性备注：BepInEx 5.4.23.3 内置的 HarmonyX 2.9 对 `PatchAll()` 特性式解析存在兼容问题（静默失败），因此插件改用显式 `harmony.Patch(AccessTools.Method(...))` 方式挂载，日志中会打印 `Manually patched: ...` 确认。
 
@@ -78,5 +78,4 @@ Postfix 将生成结果（`StaffInfo`）强制设为：`IsGold = true`、`Level 
 
 ## 已知限制
 
-- 精英员工薪资为 9 级标准薪资（比普通员工高），请确认前期资金足够
 - 不影响已雇佣的普通员工（如需转换现有员工可后续扩展）

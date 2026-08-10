@@ -16,7 +16,7 @@ namespace TavernMasterEliteEmployee
             {
                 var harmony = new Harmony(PluginInfo.PLUGIN_GUID);
                 harmony.PatchAll();
-                Logger.LogInfo($"{PluginInfo.PLUGIN_NAME} v{PluginInfo.PLUGIN_VERSION} loaded. All hired staff will be Elite (Level 9, max stats).");
+                Logger.LogInfo($"{PluginInfo.PLUGIN_NAME} v{PluginInfo.PLUGIN_VERSION} loaded. All hired staff will be Elite (gold, max stats, level unchanged).");
                 foreach (var method in harmony.GetPatchedMethods())
                 {
                     Logger.LogInfo($"Patched method: {method.DeclaringType?.FullName}.{method.Name}");
@@ -67,6 +67,6 @@ namespace TavernMasterEliteEmployee
     {
         public const string PLUGIN_GUID = "elite.employee";
         public const string PLUGIN_NAME = "Elite Employee";
-        public const string PLUGIN_VERSION = "1.0.0";
+        public const string PLUGIN_VERSION = "1.1.0";
     }
 }

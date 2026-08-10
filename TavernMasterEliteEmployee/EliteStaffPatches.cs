@@ -7,35 +7,32 @@ namespace TavernMasterEliteEmployee
     {
         internal static ManualLogSource Logger;
 
-        private const int EliteLevel = 9;
-        private const int SalaryPerLevel = 7;
-
         public static void GenerateNewWaitress_Postfix(ref TavernData.StaffInfo __result)
         {
-            MakeElite(__result, TavernData.TraitEnum.CleaningMood, StaffSettings.I.WaitressTemplate.Salary);
+            MakeElite(__result, TavernData.TraitEnum.CleaningMood);
         }
 
         public static void GenerateNewBartender_Postfix(ref TavernData.StaffInfo __result)
         {
-            MakeElite(__result, TavernData.TraitEnum.LowerMoodDrop, StaffSettings.I.BartenderTemplate.Salary);
+            MakeElite(__result, TavernData.TraitEnum.LowerMoodDrop);
         }
 
         public static void GenerateNewChef_Postfix(ref TavernData.StaffInfo __result)
         {
-            MakeElite(__result, TavernData.TraitEnum.NoSpeedLossWhenCarry, StaffSettings.I.ChefTemplate.Salary);
+            MakeElite(__result, TavernData.TraitEnum.NoSpeedLossWhenCarry);
         }
 
         public static void GenerateNewScientist_Postfix(ref TavernData.StaffInfo __result)
         {
-            MakeElite(__result, TavernData.TraitEnum.DoubleExperience, StaffSettings.I.ScientistTemplate.Salary);
+            MakeElite(__result, TavernData.TraitEnum.DoubleExperience);
         }
 
         public static void GenerateNewBreweryWorker_Postfix(ref TavernData.StaffInfo __result)
         {
-            MakeElite(__result, TavernData.TraitEnum.NoSpeedLossWhenCarry, StaffSettings.I.ScientistTemplate.Salary);
+            MakeElite(__result, TavernData.TraitEnum.NoSpeedLossWhenCarry);
         }
 
-        private static void MakeElite(TavernData.StaffInfo staff, TavernData.TraitEnum bonusTrait, int baseSalary)
+        private static void MakeElite(TavernData.StaffInfo staff, TavernData.TraitEnum bonusTrait)
         {
             Logger?.LogInfo($"MakeElite called for {staff?.Type} (Level={staff?.Level}, IsGold={staff?.IsGold})");
             if (staff == null)
@@ -43,8 +40,6 @@ namespace TavernMasterEliteEmployee
                 return;
             }
             staff.IsGold = true;
-            staff.Level = EliteLevel;
-            staff.Xp = 0;
             if (staff.Stats != null)
             {
                 for (int i = 0; i < staff.Stats.Count; i++)
@@ -56,8 +51,6 @@ namespace TavernMasterEliteEmployee
             {
                 staff.Traits.Add(bonusTrait);
             }
-            staff.Salary = baseSalary + EliteLevel * SalaryPerLevel;
-            staff.SalaryAtStartOfDay = staff.Salary;
         }
     }
 }
